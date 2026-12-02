@@ -1,0 +1,1117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f6f7ff;
+    color: #242653;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Шапка */
+
+.header {
+    height: 112px;
+    padding: 0 3.7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #252653;
+}
+
+.logo-symbol {
+    font-size: 25px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.navigation a {
+    font-size: 18px;
+    color: #51557f;
+    transition: color 0.2s;
+}
+
+.navigation a:hover {
+    color: #5c5ce2;
+}
+
+.login-button {
+    width: 171px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #5c5ce5;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 9px;
+    transition: background 0.2s;
+}
+
+.login-button:hover,
+.card-button:hover {
+    background: #4747cc;
+}
+
+/* Основная область */
+
+.page-container {
+    min-height: calc(100vh - 112px);
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Декоративные круги на фоне */
+
+.page-container::before,
+.page-container::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Глобальные декоративные круги Staffly */
+
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    width: 430px;
+    height: 430px;
+    right: 3%;
+    top: 350px;
+    background: #e8e9ff;
+    opacity: 0.75;
+}
+
+body::after {
+    width: 250px;
+    height: 250px;
+    right: 1%;
+    top: 535px;
+    background: #dedfff;
+    opacity: 0.65;
+}
+
+/* На небольших экранах */
+
+@media (max-width: 600px) {
+    body::before {
+        width: 250px;
+        height: 250px;
+        right: -100px;
+        top: 300px;
+    }
+
+    body::after {
+        width: 150px;
+        height: 150px;
+        right: -40px;
+        top: 420px;
+    }
+}
+
+.home-main {
+    width: 91.25%;
+    max-width: 1460px;
+    margin: 30px auto 0;
+    flex: 1;
+}
+
+.page-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 52px;
+}
+
+/* Приветственная карточка */
+
+.welcome-card {
+    min-height: 238px;
+    padding: 28px 25px;
+    background: #ffffff;
+    border: 2px solid #dedff7;
+    border-radius: 44px;
+    box-shadow: 0 3px 4px rgba(30, 30, 70, 0.2);
+}
+
+.welcome-card h2 {
+    font-size: 24px;
+    color: #353968;
+    margin-bottom: 20px;
+}
+
+.welcome-description {
+    max-width: 1050px;
+    color: #777ba8;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.welcome-details {
+    max-width: 900px;
+    color: #999cc0;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.placeholder-line {
+    height: 13px;
+    border-radius: 2px;
+}
+
+.first-line {
+    width: 81%;
+    background: #bfc2e9;
+}
+
+.second-line {
+    width: 69%;
+    background: #d9dbf2;
+}
+
+/* Карточки главной страницы */
+
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 38px;
+    margin-top: 28px;
+}
+
+.home-card {
+    min-height: 148px;
+    padding: 28px 24px;
+    border: 2px solid #dedff7;
+    border-radius: 28px;
+    box-shadow: 0 3px 4px rgba(30, 30, 70, 0.2);
+}
+
+.lavender-card {
+    background: #f0f0ff;
+}
+
+.white-card {
+    background: #ffffff;
+}
+
+.home-card h2 {
+    font-size: 24px;
+    color: #353968;
+    margin-bottom: 20px;
+}
+
+.card-button {
+    width: 171px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #5c5ce5;
+    color: white;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+/* Адаптация для планшетов и телефонов */
+
+@media (max-width: 900px) {
+    .header {
+        height: auto;
+        min-height: 100px;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .home-cards {
+        gap: 18px;
+    }
+
+    .home-card {
+        padding: 22px 16px;
+    }
+
+    .home-card h2 {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-main {
+        width: 92%;
+        margin-top: 20px;
+    }
+
+    .page-title {
+        font-size: 32px;
+        margin-bottom: 25px;
+    }
+
+    .welcome-card {
+        border-radius: 25px;
+        padding: 22px;
+    }
+
+    .welcome-card h2 {
+        font-size: 20px;
+    }
+
+    .first-line {
+        width: 100%;
+    }
+
+    .second-line {
+        width: 75%;
+    }
+
+    .home-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .home-card {
+        min-height: 140px;
+    }
+
+    .header {
+        justify-content: center;
+    }
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .navigation a {
+        font-size: 14px;
+    }
+
+    .login-button {
+        width: 120px;
+    }
+}
+
+/* Страница вакансий */
+
+.vacancies-main {
+    width: 91.25%;
+    max-width: 1460px;
+    margin: 30px auto 60px;
+    flex: 1;
+}
+
+.vacancies-main .page-title {
+    margin-bottom: 22px;
+}
+
+/* Поиск вакансий */
+
+.vacancy-search {
+    width: 100%;
+    height: 43px;
+    display: flex;
+    margin-bottom: 25px;
+    border: 1px solid #c9cbe0;
+    border-radius: 7px;
+    overflow: hidden;
+    background: white;
+}
+
+.vacancy-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 0 15px;
+    font-size: 15px;
+    color: #353968;
+}
+
+.vacancy-search input::placeholder {
+    color: #a0a2bd;
+}
+
+.vacancy-search button {
+    width: 170px;
+    border: none;
+    background: #5c5ce5;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vacancy-search button:hover {
+    background: #4747cc;
+}
+
+/* Расположение фильтров и карточек */
+
+.vacancies-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Панель фильтров */
+
+.vacancy-filters {
+    min-height: 390px;
+    padding: 25px 22px;
+    background: white;
+    border: 2px solid #dedff7;
+    border-radius: 32px;
+    box-shadow: 0 3px 4px rgba(30, 30, 70, 0.15);
+}
+
+.vacancy-filters h2 {
+    margin-bottom: 25px;
+    font-size: 21px;
+    color: #353968;
+}
+
+.vacancy-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555981;
+}
+
+.vacancy-filters select {
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #d6d7eb;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #777ba0;
+    font-size: 14px;
+}
+
+.reset-filters {
+    width: 100%;
+    height: 37px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 7px;
+    background: #eeeeff;
+    color: #5555cf;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Карточки вакансий */
+
+.vacancy-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vacancy-card {
+    min-height: 125px;
+    padding: 18px 22px;
+    background: white;
+    border: 2px solid #dedff7;
+    border-radius: 23px;
+    box-shadow: 0 3px 4px rgba(30, 30, 70, 0.15);
+}
+
+.vacancy-card h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    color: #353968;
+}
+
+.vacancy-description {
+    margin-bottom: 13px;
+    font-size: 15px;
+    color: #8589b5;
+    line-height: 1.5;
+}
+
+.vacancy-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 13px;
+    color: #777ba8;
+}
+
+.vacancy-empty {
+    padding: 35px;
+    text-align: center;
+    background: white;
+    border: 2px solid #dedff7;
+    border-radius: 23px;
+    color: #8589b5;
+}
+
+/* Адаптация */
+
+@media (max-width: 900px) {
+    .vacancies-layout {
+        grid-template-columns: 220px 1fr;
+        gap: 18px;
+    }
+
+    .vacancy-filters {
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .vacancies-main {
+        width: 92%;
+        margin-top: 20px;
+    }
+
+    .vacancies-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .vacancy-filters {
+        min-height: auto;
+    }
+
+    .vacancy-search button {
+        width: 95px;
+    }
+
+    .vacancy-card {
+        padding: 17px;
+    }
+}
+
+
+.resumes-main {
+    width: min(1400px, calc(100% - 80px));
+    margin: 40px auto 60px;
+}
+
+.resume-name {
+    font-weight: 600;
+    color: #55568b;
+    margin-top: 8px;
+}
+
+.resumes-main .vacancy-card {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .resumes-main {
+        width: calc(100% - 32px);
+        margin-top: 24px;
+    }
+}
+
+
+.about-main {
+    width: min(1400px, calc(100% - 80px));
+    margin: 40px auto 60px;
+}
+
+.about-intro {
+    margin-bottom: 30px;
+}
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.about-cards .home-card {
+    min-height: 190px;
+}
+
+.about-cards .home-card p {
+    line-height: 1.6;
+    color: #55566f;
+    margin-top: 14px;
+}
+
+@media (max-width: 800px) {
+    .about-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-main {
+        width: calc(100% - 32px);
+        margin-top: 24px;
+    }
+}
+
+
+.contacts-main {
+    width: min(1400px, calc(100% - 80px));
+    margin: 40px auto 60px;
+}
+
+.contacts-intro {
+    margin-bottom: 30px;
+}
+
+.contacts-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.contacts-info,
+.contacts-form-card {
+    background: #ffffff;
+    border: 1px solid #e4e5f7;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(49, 51, 105, 0.05);
+}
+
+.contacts-info h2,
+.contacts-form-card h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #242653;
+}
+
+.contact-item {
+    margin-bottom: 24px;
+}
+
+.contact-label {
+    display: block;
+    color: #777895;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.contact-item p {
+    margin: 0;
+    color: #242653;
+}
+
+.contacts-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contacts-form-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #34355f;
+    font-weight: 500;
+}
+
+.contacts-form-card input,
+.contacts-form-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #dfe0ef;
+    border-radius: 10px;
+    font: inherit;
+    outline: none;
+    background: #fafaff;
+}
+
+.contacts-form-card input:focus,
+.contacts-form-card textarea:focus {
+    border-color: #7778d9;
+}
+
+.contacts-form-card textarea {
+    resize: vertical;
+}
+
+.contact-submit {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    background: #7778d9;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.contact-submit:hover {
+    background: #6263c5;
+}
+
+.contact-success {
+    color: #39865b;
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+    .contacts-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .contacts-main {
+        width: calc(100% - 32px);
+        margin-top: 24px;
+    }
+
+    .contacts-info,
+    .contacts-form-card {
+        padding: 20px;
+    }
+}
+
+
+.login-main {
+    min-height: calc(100vh - 112px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 70px 20px;
+    box-sizing: border-box;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e4e5f7;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(49, 51, 105, 0.07);
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-logo {
+    display: inline-block;
+    color: #7778d9;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.login-heading h1 {
+    color: #242653;
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+.login-heading p {
+    color: #777895;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #34355f;
+    font-weight: 500;
+}
+
+.login-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #dfe0ef;
+    border-radius: 10px;
+    background: #fafaff;
+    font: inherit;
+    outline: none;
+}
+
+.login-form input:focus {
+    border-color: #7778d9;
+}
+
+.login-submit {
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    background: #7778d9;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-submit:hover {
+    background: #6263c5;
+}
+
+.login-bottom {
+    margin-top: 25px;
+    text-align: center;
+    color: #777895;
+}
+
+.login-bottom a {
+    color: #7778d9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-bottom a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .login-main {
+        padding: 35px 16px;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+    }
+}
+
+
+.register-main {
+    min-height: calc(100vh - 112px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 55px 20px;
+    box-sizing: border-box;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 38px 40px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e4e5f7;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(49, 51, 105, 0.07);
+}
+
+.register-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.register-logo {
+    display: inline-block;
+    color: #7778d9;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.register-heading h1 {
+    color: #242653;
+    font-size: 27px;
+    margin: 0 0 12px;
+}
+
+.register-heading p {
+    color: #777895;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.register-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #34355f;
+    font-weight: 500;
+}
+
+.register-form input,
+.register-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #dfe0ef;
+    border-radius: 10px;
+    background: #fafaff;
+    font: inherit;
+    outline: none;
+}
+
+.register-form input:focus,
+.register-form select:focus {
+    border-color: #7778d9;
+}
+
+.register-submit {
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    background: #7778d9;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.register-submit:hover {
+    background: #6263c5;
+}
+
+.register-error {
+    color: #d34b5b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.register-bottom {
+    margin-top: 24px;
+    text-align: center;
+    color: #777895;
+}
+
+.register-bottom a {
+    color: #7778d9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-bottom a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .register-main {
+        padding: 30px 16px;
+    }
+
+    .register-card {
+        padding: 28px 22px;
+    }
+}
+
+
+/* Страница регистрации и авторизации */
+
+.auth-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px;
+  background: #ffffff;
+  border: 1px solid #e3e1ff;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(90, 85, 180, 0.08);
+}
+
+.auth-card h1 {
+  margin: 0 0 10px;
+  color: #24234a;
+  font-size: 30px;
+  text-align: center;
+}
+
+.auth-card > p {
+  margin: 0 0 28px;
+  color: #85849c;
+  text-align: center;
+}
+
+.register-role {
+  display: flex;
+  gap: 10px;
+  padding: 5px;
+  margin-bottom: 25px;
+  background: #f3f2ff;
+  border-radius: 12px;
+}
+
+.register-role button {
+  flex: 1;
+  padding: 12px 8px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #77758f;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.register-role button.active {
+  background: #ffffff;
+  color: #6258d8;
+  box-shadow: 0 2px 8px rgba(80, 70, 160, 0.1);
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card form label {
+  margin-bottom: 8px;
+  color: #373653;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.auth-card form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e0ef;
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff;
+  color: #292844;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.auth-card form input:focus {
+  border-color: #8175e8;
+  box-shadow: 0 0 0 3px rgba(129, 117, 232, 0.1);
+}
+
+.auth-card form input::placeholder {
+  color: #aaa9ba;
+}
+
+.auth-card form > button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 10px;
+  background: #6558dc;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.auth-card form > button:hover {
+  background: #5145c5;
+}
+
+.auth-card form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #fff0f0;
+  color: #c03939;
+  font-size: 13px;
+}
+
+.auth-bottom {
+  margin-top: 25px;
+  color: #85849c;
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-bottom a {
+  color: #6558dc;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-bottom a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .auth-card h1 {
+    font-size: 25px;
+  }
+}
+
