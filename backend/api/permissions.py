@@ -17,29 +17,36 @@ class IsEmployerOrReadOnly(BasePermission):
             and request.user.role == "employer"
         )
 
+
 class ResumePermission(BasePermission):
     """
+    Гости и работодатели могут просматривать резюме.
     Соискатель управляет своими резюме.
-    Работодатель может только просматривать резюме.
     Сотрудник агентства имеет полный доступ.
     """
 
     def has_permission(self, request, view):
         user = request.user
 
+        # Публичный просмотр для всех
+        if request.method in SAFE_METHODS:
+            if not user or not user.is_authenticated:
+                return True
+
+            return user.role in ["applicant", "employer", "agency"]
+
+        # Изменять резюме могут только авторизованные пользователи
         if not user or not user.is_authenticated:
             return False
 
-        if user.role == "agency":
-            return True
-
-        if request.method in SAFE_METHODS:
-            return user.role in ["applicant", "employer"]
-
-        return user.role == "applicant"
+        return user.role in ["applicant", "agency"]
 
     def has_object_permission(self, request, view, obj):
         user = request.user
+
+        # Гости могут только просматривать
+        if not user or not user.is_authenticated:
+            return request.method in SAFE_METHODS
 
         if user.role == "agency":
             return True

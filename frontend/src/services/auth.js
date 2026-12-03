@@ -43,3 +43,52 @@ export const logout = () => {
     localStorage.removeItem("access_token");
     localStorage.removeItem("refresh_token");
 };
+
+
+export const getMyResumes = async () => {
+    const response = await api.get("resumes/");
+    const data = response.data;
+
+    return Array.isArray(data) ? data : data.results || [];
+};
+
+export const getMyApplications = async () => {
+    const response = await api.get("applications/");
+    const data = response.data;
+
+    return Array.isArray(data) ? data : data.results || [];
+};
+
+
+export const getCities = async () => {
+    const response = await api.get("cities/");
+    const data = response.data;
+    return Array.isArray(data) ? data : data.results || [];
+};
+
+export const getIndustries = async () => {
+    const response = await api.get("industries/");
+    const data = response.data;
+    return Array.isArray(data) ? data : data.results || [];
+};
+
+export const getSpecializations = async (industryId) => {
+    const response = await api.get("specializations/", {
+        params: industryId ? { industry: industryId } : {},
+    });
+
+    const data = response.data;
+    return Array.isArray(data) ? data : data.results || [];
+};
+
+export const getWorkFormats = async () => {
+    const response = await api.get("work-formats/");
+    const data = response.data;
+    return Array.isArray(data) ? data : data.results || [];
+};
+
+export const createResume = async (resumeData) => {
+    const response = await api.post("resumes/", resumeData);
+    return response.data;
+};
+

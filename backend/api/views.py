@@ -21,6 +21,8 @@ from rest_framework.exceptions import PermissionDenied
 from applications.models import Application, ApplicationStageHistory
 from recruitment.models import Notification
 
+from catalog.models import City, Industry, Specialization, WorkFormat
+
 from .serializers import ApplicationSerializer
 from .permissions import ApplicationPermission
 
@@ -52,6 +54,13 @@ from .permissions import (
     InterviewPermission,
     AgencyOnlyPermission,
     NotificationPermission,
+)
+
+from .serializers import (
+    CitySerializer,
+    IndustrySerializer,
+    SpecializationSerializer,
+    WorkFormatSerializer,
 )
 
 class VacancyViewSet(viewsets.ModelViewSet):
@@ -280,7 +289,10 @@ class ResumeViewSet(viewsets.ModelViewSet):
             "work_format"
         )
 
-        if user.role == "agency":
+        if not user or not user.is_authenticated:
+            queryset = queryset.filter(is_active=True)
+
+        elif user.role == "agency":
             pass
 
         elif user.role == "applicant":
@@ -534,3 +546,36 @@ class NotificationViewSet(viewsets.ModelViewSet):
 
     def perform_update(self, serializer):
         serializer.save()
+
+
+class CityViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = City.objects.all()
+    serializer_class = CitySerializer
+    permission_classes = [AllowAny]
+
+
+class IndustryViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Industry.objects.all()
+    serializer_class = IndustrySerializer
+    permission_classes = [AllowAny]
+
+
+class SpecializationViewSet(viewsets.ReadOnlyModelViewSet):
+    serializer_class = SpecializationSerializer
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        queryset = Specialization.objects.select_related("industry")
+
+        industry_id = self.request.query_params.get("industry")
+
+        if industry_id:
+            queryset = queryset.filter(industry_id=industry_id)
+
+        return queryset
+
+
+class WorkFormatViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = WorkFormat.objects.all()
+    serializer_class = WorkFormatSerializer
+    permission_classes = [AllowAny]

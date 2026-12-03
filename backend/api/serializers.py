@@ -5,6 +5,7 @@ from accounts.models import ApplicantProfile, EmployerProfile
 from vacancies.models import Vacancy
 from resumes.models import Resume
 from applications.models import Application
+from catalog.models import City, Industry, Specialization, WorkFormat
 
 import uuid
 
@@ -131,6 +132,15 @@ class VacancySerializer(serializers.ModelSerializer):
 
 class ResumeSerializer(serializers.ModelSerializer):
     applicant_name = serializers.SerializerMethodField()
+    city_name = serializers.CharField(source="city.name", read_only=True)
+    specialization_name = serializers.CharField(
+        source="specialization.name",
+        read_only=True
+    )
+    work_format_name = serializers.CharField(
+        source="work_format.name",
+        read_only=True
+    )
 
     class Meta:
         model = Resume
@@ -141,10 +151,13 @@ class ResumeSerializer(serializers.ModelSerializer):
             "title",
             "description",
             "city",
+            "city_name",
             "expected_salary",
             "experience_years",
             "specialization",
+            "specialization_name",
             "work_format",
+            "work_format_name",
             "is_active",
             "created_at",
             "updated_at",
@@ -154,6 +167,9 @@ class ResumeSerializer(serializers.ModelSerializer):
             "id",
             "applicant",
             "applicant_name",
+            "city_name",
+            "specialization_name",
+            "work_format_name",
             "created_at",
             "updated_at",
         )
@@ -326,3 +342,32 @@ class NotificationSerializer(serializers.ModelSerializer):
             "message",
             "created_at",
         )
+
+
+class CitySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = City
+        fields = ("id", "name")
+
+
+class IndustrySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Industry
+        fields = ("id", "name", "description")
+
+
+class SpecializationSerializer(serializers.ModelSerializer):
+    industry_name = serializers.CharField(
+        source="industry.name",
+        read_only=True
+    )
+
+    class Meta:
+        model = Specialization
+        fields = ("id", "name", "industry", "industry_name")
+
+
+class WorkFormatSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = WorkFormat
+        fields = ("id", "name")

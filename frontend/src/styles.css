@@ -1115,3 +1115,473 @@ body::after {
   }
 }
 
+
+/* Личный кабинет */
+
+.account-page {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 70px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.account-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #e3e1ff;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(90, 85, 180, 0.08);
+}
+
+.account-card h1 {
+    margin: 0 0 10px;
+    color: #24234a;
+    font-size: 30px;
+}
+
+.account-subtitle {
+    margin-bottom: 30px;
+    color: #85849c;
+}
+
+.account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.account-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 17px;
+    background: #f7f6ff;
+    border: 1px solid #e9e7ff;
+    border-radius: 12px;
+}
+
+.account-info-item span {
+    color: #85849c;
+    font-size: 13px;
+}
+
+.account-info-item strong {
+    color: #292844;
+    font-size: 16px;
+}
+
+.account-logout {
+    width: 100%;
+    margin-top: 30px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #6558dc;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-logout:hover {
+    background: #5145c5;
+}
+
+@media (max-width: 500px) {
+    .account-card {
+        padding: 25px 20px;
+    }
+}
+
+
+/* Элементы авторизации в шапке */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-user {
+    color: #39365e;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.header-user:hover {
+    color: #6558dc;
+}
+
+.header-logout {
+    padding: 11px 20px;
+    border: 1px solid #e3e1ff;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #6558dc;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.header-logout:hover {
+    background: #f3f2ff;
+    border-color: #6558dc;
+}
+
+@media (max-width: 700px) {
+    .header-actions {
+        gap: 10px;
+    }
+
+    .header-user {
+        max-width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .header-logout {
+        padding: 9px 12px;
+    }
+}
+
+
+.account-container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.account-section {
+    background: #ffffff;
+    border: 1px solid #e4e5f5;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(70, 75, 130, 0.06);
+}
+
+.account-section h2 {
+    margin: 0;
+    color: #252642;
+    font-size: 24px;
+}
+
+.account-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.account-section-header button {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    background: #6574e8;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.account-list-card {
+    padding: 20px;
+    border: 1px solid #e8e9f7;
+    border-radius: 14px;
+    background: #fafaff;
+}
+
+.account-list-card h3 {
+    margin: 0 0 10px;
+    color: #30314f;
+    font-size: 19px;
+}
+
+.account-list-card p {
+    color: #686a82;
+    line-height: 1.6;
+}
+
+.account-list-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 16px;
+    color: #626582;
+    font-size: 14px;
+}
+
+.account-empty {
+    margin: 20px 0 0;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f7f7ff;
+    color: #777991;
+    text-align: center;
+}
+
+.account-date {
+    color: #85869b;
+    font-size: 13px;
+}
+
+
+/* Страница создания резюме */
+
+.resume-form-page {
+    min-height: calc(100vh - 80px);
+    padding: 55px 20px 80px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.resume-form-card {
+    width: 100%;
+    max-width: 760px;
+    padding: 40px 45px;
+    background: #ffffff;
+    border: 1px solid #e4e3f5;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(76, 78, 140, 0.07);
+}
+
+.resume-form-card h1 {
+    margin: 0 0 10px;
+    color: #25264a;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.resume-form-subtitle {
+    margin: 0 0 30px;
+    color: #777891;
+    font-size: 15px;
+}
+
+.resume-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.resume-form-card form > label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #343553;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.resume-form-card input:not([type="checkbox"]),
+.resume-form-card select,
+.resume-form-card textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dedff0;
+    border-radius: 10px;
+    outline: none;
+    background: #fafaff;
+    color: #292a48;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.resume-form-card textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.resume-form-card input:focus,
+.resume-form-card select:focus,
+.resume-form-card textarea:focus {
+    border-color: #7778e8;
+    box-shadow: 0 0 0 3px rgba(119, 120, 232, 0.12);
+}
+
+.resume-form-card input::placeholder,
+.resume-form-card textarea::placeholder {
+    color: #a3a4b8;
+}
+
+.resume-form-card select:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.resume-active-label {
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+
+.resume-active-label input {
+    width: 17px;
+    height: 17px;
+    accent-color: #6869dc;
+}
+
+.resume-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.resume-form-actions button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.resume-cancel-button {
+    background: #f0f0fa;
+    color: #555678;
+}
+
+.resume-cancel-button:hover {
+    background: #e6e6f5;
+}
+
+.resume-submit-button {
+    background: #6869dc;
+    color: #ffffff;
+}
+
+.resume-submit-button:hover {
+    background: #5556c7;
+    transform: translateY(-1px);
+}
+
+.resume-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .resume-form-page {
+        padding: 25px 12px 50px;
+    }
+
+    .resume-form-card {
+        padding: 25px 18px;
+    }
+
+    .resume-form-card h1 {
+        font-size: 24px;
+    }
+
+    .resume-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .resume-form-actions button {
+        width: 100%;
+    }
+}
+
+
+/* Карточки резюме */
+
+.resume-card {
+    padding: 25px;
+}
+
+.resume-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.resume-card-header h3 {
+    margin: 0 0 8px;
+    color: #292a4b;
+    font-size: 21px;
+}
+
+.resume-name {
+    color: #777891;
+    margin: 0;
+    font-size: 14px;
+}
+
+.resume-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #eeefff;
+    color: #6263cf;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.resume-description {
+    margin: 20px 0;
+    color: #66677f;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.resume-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #ededf5;
+}
+
+.resume-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resume-details span {
+    color: #89899f;
+    font-size: 12px;
+}
+
+.resume-details strong {
+    color: #393a5b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .resume-card-header {
+        flex-direction: column;
+    }
+
+    .resume-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+
