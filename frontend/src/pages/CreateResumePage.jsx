@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import api from "../services/api";
 import {
     getCities,
     getIndustries,
@@ -10,6 +11,9 @@ import {
 
 function CreateResumePage() {
     const navigate = useNavigate();
+    const { id } = useParams();
+
+    const isEditMode = Boolean(id);
 
     const [cities, setCities] = useState([]);
     const [industries, setIndustries] = useState([]);
@@ -20,10 +24,11 @@ function CreateResumePage() {
         title: "",
         description: "",
         city: "",
-        expected_salary: "",
-        experience_years: "0",
+        industry: "",
         specialization: "",
         work_format: "",
+        experience_years: "0",
+        expected_salary: "",
         is_active: true,
     });
 
@@ -32,95 +37,156 @@ function CreateResumePage() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        const loadDirectories = async () => {
+        const loadData = async () => {
             try {
                 const [
                     citiesData,
                     industriesData,
+                    specializationsData,
                     workFormatsData,
                 ] = await Promise.all([
                     getCities(),
                     getIndustries(),
+                    getSpecializations(),
                     getWorkFormats(),
                 ]);
 
                 setCities(citiesData);
                 setIndustries(industriesData);
+                setSpecializations(specializationsData);
                 setWorkFormats(workFormatsData);
+
+                if (isEditMode) {
+                    const response = await api.get(`resumes/${id}/`);
+                    const resume = response.data;
+
+                    const selectedSpecialization =
+                        specializationsData.find(
+                            (item) =>
+                                String(item.id) ===
+                                String(resume.specialization)
+                        );
+
+                    const industryValue =
+                        selectedSpecialization?.industry;
+
+                    setForm({
+                        title: resume.title || "",
+                        description: resume.description || "",
+                        city: resume.city
+                            ? String(resume.city)
+                            : "",
+                        industry: industryValue
+                            ? String(
+                                typeof industryValue === "object"
+                                    ? industryValue.id
+                                    : industryValue
+                            )
+                            : "",
+                        specialization: resume.specialization
+                            ? String(resume.specialization)
+                            : "",
+                        work_format: resume.work_format
+                            ? String(resume.work_format)
+                            : "",
+                        experience_years: String(
+                            resume.experience_years ?? 0
+                        ),
+                        expected_salary:
+                            resume.expected_salary ?? "",
+                        is_active: resume.is_active,
+                    });
+                }
             } catch (err) {
-                setError("Не удалось загрузить справочники.");
+                console.error(err);
+                setError(
+                    isEditMode
+                        ? "Не удалось загрузить резюме."
+                        : "Не удалось загрузить справочники."
+                );
             } finally {
                 setLoading(false);
             }
         };
 
-        loadDirectories();
-    }, []);
+        loadData();
+    }, [id, isEditMode]);
 
-    const handleChange = async (event) => {
-        const { name, value } = event.target;
+    const handleChange = (event) => {
+        const { name, value, type, checked } = event.target;
 
         setForm((prev) => ({
             ...prev,
-            [name]: value,
-            ...(name === "industry" ? { specialization: "" } : {}),
+            [name]: type === "checkbox" ? checked : value,
         }));
 
         if (name === "industry") {
-            try {
-                const data = await getSpecializations(value);
-                setSpecializations(data);
-            } catch (err) {
-                setError("Не удалось загрузить специализации.");
-            }
+            setForm((prev) => ({
+                ...prev,
+                industry: value,
+                specialization: "",
+            }));
         }
     };
+
+    const filteredSpecializations = specializations.filter(
+        (item) => {
+            if (!form.industry) return true;
+
+            const industryId =
+                typeof item.industry === "object"
+                    ? item.industry?.id
+                    : item.industry;
+
+            return String(industryId) === String(form.industry);
+        }
+    );
 
     const handleSubmit = async (event) => {
         event.preventDefault();
         setError("");
-
-        const token = localStorage.getItem("access_token");
-
-        if (!token) {
-            navigate("/login");
-            return;
-        }
-
-        const resumeData = {
-            title: form.title,
-            description: form.description,
-            city: Number(form.city),
-            expected_salary: form.expected_salary
-                ? Number(form.expected_salary)
-                : null,
-            experience_years: Number(form.experience_years),
-            specialization: Number(form.specialization),
-            work_format: Number(form.work_format),
-            is_active: form.is_active,
-        };
+        setSaving(true);
 
         try {
-            setSaving(true);
-            await createResume(resumeData);
+            const resumeData = {
+                title: form.title.trim(),
+                description: form.description.trim(),
+                city: Number(form.city),
+                specialization: Number(form.specialization),
+                work_format: Number(form.work_format),
+                experience_years: Number(form.experience_years),
+                expected_salary: form.expected_salary
+                    ? Number(form.expected_salary)
+                    : null,
+                is_active: form.is_active,
+            };
+
+            if (isEditMode) {
+                await api.patch(`resumes/${id}/`, resumeData);
+            } else {
+                await createResume(resumeData);
+            }
+
             navigate("/account");
         } catch (err) {
-            const data = err.response?.data;
+            console.error(err);
 
-            if (data && typeof data === "object") {
-                const messages = Object.entries(data)
-                    .map(([field, value]) => {
-                        const text = Array.isArray(value)
-                            ? value.join(", ")
-                            : String(value);
+            const responseData = err.response?.data;
+
+            if (responseData && typeof responseData === "object") {
+                const messages = Object.entries(responseData)
+                    .map(([field, messages]) => {
+                        const text = Array.isArray(messages)
+                            ? messages.join(" ")
+                            : String(messages);
 
                         return `${field}: ${text}`;
                     })
-                    .join("; ");
+                    .join("\n");
 
-                setError(messages || "Не удалось создать резюме.");
+                setError(messages || "Не удалось сохранить резюме.");
             } else {
-                setError("Не удалось создать резюме.");
+                setError("Не удалось сохранить резюме.");
             }
         } finally {
             setSaving(false);
@@ -131,7 +197,7 @@ function CreateResumePage() {
         return (
             <main className="resume-form-page">
                 <div className="resume-form-card">
-                    Загрузка справочников...
+                    Загрузка...
                 </div>
             </main>
         );
@@ -140,9 +206,16 @@ function CreateResumePage() {
     return (
         <main className="resume-form-page">
             <section className="resume-form-card">
-                <h1>Создание резюме</h1>
+                <h1>
+                    {isEditMode
+                        ? "Редактирование резюме"
+                        : "Создание резюме"}
+                </h1>
+
                 <p className="resume-form-subtitle">
-                    Расскажите работодателям о себе и своём опыте
+                    {isEditMode
+                        ? "Измени информацию о себе и сохрани обновлённое резюме."
+                        : "Заполни информацию о себе, чтобы работодатели могли найти тебя."}
                 </p>
 
                 {error && (
@@ -153,27 +226,25 @@ function CreateResumePage() {
 
                 <form onSubmit={handleSubmit}>
                     <label>
-                        Желаемая должность
+                        Название резюме
                         <input
                             type="text"
                             name="title"
                             value={form.title}
                             onChange={handleChange}
                             placeholder="Например, Frontend-разработчик"
-                            maxLength="255"
                             required
                         />
                     </label>
 
                     <label>
-                        О себе и опыт работы
+                        О себе
                         <textarea
                             name="description"
                             value={form.description}
                             onChange={handleChange}
-                            placeholder="Расскажите о своих навыках и опыте..."
-                            rows="6"
-                            required
+                            placeholder="Расскажи о своих навыках и опыте..."
+                            rows="5"
                         />
                     </label>
 
@@ -185,9 +256,13 @@ function CreateResumePage() {
                             onChange={handleChange}
                             required
                         >
-                            <option value="">Выберите город</option>
+                            <option value="">Выбери город</option>
+
                             {cities.map((city) => (
-                                <option key={city.id} value={city.id}>
+                                <option
+                                    key={city.id}
+                                    value={city.id}
+                                >
                                     {city.name}
                                 </option>
                             ))}
@@ -195,14 +270,16 @@ function CreateResumePage() {
                     </label>
 
                     <label>
-                        Отрасль
+                        Сфера деятельности
                         <select
                             name="industry"
-                            value={form.industry || ""}
+                            value={form.industry}
                             onChange={handleChange}
-                            required
                         >
-                            <option value="">Выберите отрасль</option>
+                            <option value="">
+                                Выбери сферу деятельности
+                            </option>
+
                             {industries.map((industry) => (
                                 <option
                                     key={industry.id}
@@ -221,19 +298,17 @@ function CreateResumePage() {
                             value={form.specialization}
                             onChange={handleChange}
                             required
-                            disabled={!form.industry}
                         >
                             <option value="">
-                                {form.industry
-                                    ? "Выберите специализацию"
-                                    : "Сначала выберите отрасль"}
+                                Выбери специализацию
                             </option>
-                            {specializations.map((specialization) => (
+
+                            {filteredSpecializations.map((item) => (
                                 <option
-                                    key={specialization.id}
-                                    value={specialization.id}
+                                    key={item.id}
+                                    value={item.id}
                                 >
-                                    {specialization.name}
+                                    {item.name}
                                 </option>
                             ))}
                         </select>
@@ -247,10 +322,16 @@ function CreateResumePage() {
                             onChange={handleChange}
                             required
                         >
-                            <option value="">Выберите формат</option>
-                            {workFormats.map((format) => (
-                                <option key={format.id} value={format.id}>
-                                    {format.name}
+                            <option value="">
+                                Выбери формат работы
+                            </option>
+
+                            {workFormats.map((item) => (
+                                <option
+                                    key={item.id}
+                                    value={item.id}
+                                >
+                                    {item.name}
                                 </option>
                             ))}
                         </select>
@@ -262,7 +343,6 @@ function CreateResumePage() {
                             type="number"
                             name="experience_years"
                             min="0"
-                            max="100"
                             value={form.experience_years}
                             onChange={handleChange}
                             required
@@ -270,7 +350,7 @@ function CreateResumePage() {
                     </label>
 
                     <label>
-                        Желаемая зарплата
+                        Желаемая зарплата (₽)
                         <input
                             type="number"
                             name="expected_salary"
@@ -284,13 +364,9 @@ function CreateResumePage() {
                     <label className="resume-active-label">
                         <input
                             type="checkbox"
+                            name="is_active"
                             checked={form.is_active}
-                            onChange={(event) =>
-                                setForm((prev) => ({
-                                    ...prev,
-                                    is_active: event.target.checked,
-                                }))
-                            }
+                            onChange={handleChange}
                         />
                         Показывать резюме работодателям
                     </label>
@@ -309,7 +385,11 @@ function CreateResumePage() {
                             className="resume-submit-button"
                             disabled={saving}
                         >
-                            {saving ? "Сохранение..." : "Создать резюме"}
+                            {saving
+                                ? "Сохранение..."
+                                : isEditMode
+                                    ? "Сохранить изменения"
+                                    : "Создать резюме"}
                         </button>
                     </div>
                 </form>

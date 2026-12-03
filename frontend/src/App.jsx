@@ -30,6 +30,7 @@ function App() {
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/account" element={<AccountPage />} />
                 <Route path="/resumes/create" element={<CreateResumePage />} />
+                <Route path="/resumes/:id/edit"element={<CreateResumePage />}/>
                 <Route path="/resumes/:id" element={<ResumeDetailPage />} />
             </Routes>
         </BrowserRouter>

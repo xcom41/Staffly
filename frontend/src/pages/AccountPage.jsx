@@ -6,6 +6,7 @@ import {
     getMyApplications,
     logout,
 } from "../services/auth";
+import api from "../services/api";
 
 function AccountPage() {
     const navigate = useNavigate();
@@ -41,7 +42,9 @@ function AccountPage() {
                     logout();
                     navigate("/login", { replace: true });
                 } else {
-                    setError("Не удалось загрузить данные личного кабинета.");
+                    setError(
+                        "Не удалось загрузить данные личного кабинета."
+                    );
                 }
             } finally {
                 setLoading(false);
@@ -54,6 +57,27 @@ function AccountPage() {
     const handleLogout = () => {
         logout();
         navigate("/login");
+    };
+
+    const handleDeleteResume = async (resumeId) => {
+        const confirmed = window.confirm(
+            "Ты действительно хочешь удалить это резюме?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+            await api.delete(`resumes/${resumeId}/`);
+
+            setResumes((prev) =>
+                prev.filter((resume) => resume.id !== resumeId)
+            );
+        } catch (err) {
+            alert(
+                err.response?.data?.detail ||
+                "Не удалось удалить резюме."
+            );
+        }
     };
 
     const roleNames = {
@@ -98,8 +122,11 @@ function AccountPage() {
     return (
         <main className="account-page">
             <div className="account-container">
+
+                {/* Информация о пользователе */}
                 <section className="account-card">
                     <h1>Личный кабинет</h1>
+
                     <p className="account-subtitle">
                         Добро пожаловать в Staffly!
                     </p>
@@ -107,7 +134,9 @@ function AccountPage() {
                     <div className="account-info">
                         <div className="account-info-item">
                             <span>Имя</span>
-                            <strong>{user.first_name || "Не указано"}</strong>
+                            <strong>
+                                {user.first_name || "Не указано"}
+                            </strong>
                         </div>
 
                         <div className="account-info-item">
@@ -131,13 +160,17 @@ function AccountPage() {
                     </button>
                 </section>
 
+                {/* Раздел соискателя */}
                 {user.role === "applicant" && (
                     <>
                         <section className="account-section">
                             <div className="account-section-header">
                                 <h2>Мои резюме</h2>
+
                                 <button
-                                    onClick={() => navigate("/resumes/create")}
+                                    onClick={() =>
+                                        navigate("/resumes/create")
+                                    }
                                 >
                                     Создать резюме
                                 </button>
@@ -163,16 +196,47 @@ function AccountPage() {
 
                                             <div className="account-list-meta">
                                                 <span>
-                                                    Опыт: {resume.experience_years ?? 0} лет
+                                                    Опыт:{" "}
+                                                    {resume.experience_years ?? 0}{" "}
+                                                    лет
                                                 </span>
+
                                                 <span>
-                                                    Зарплата: {resume.expected_salary ?? "Не указана"}
+                                                    Зарплата:{" "}
+                                                    {resume.expected_salary
+                                                        ? `${Number(
+                                                            resume.expected_salary
+                                                        ).toLocaleString("ru-RU")} ₽`
+                                                        : "Не указана"}
                                                 </span>
+
                                                 <span>
                                                     {resume.is_active
                                                         ? "Активно"
                                                         : "Неактивно"}
                                                 </span>
+                                            </div>
+
+                                            <div className="account-resume-actions">
+                                                <button
+                                                    type="button"
+                                                    className="account-edit-button"
+                                                    onClick={() =>
+                                                        navigate(`/resumes/${resume.id}/edit`)
+                                                    }
+                                                >
+                                                    Редактировать
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    className="account-delete-button"
+                                                    onClick={() =>
+                                                        handleDeleteResume(resume.id)
+                                                    }
+                                                >
+                                                    Удалить
+                                                </button>
                                             </div>
                                         </article>
                                     ))}
@@ -180,6 +244,7 @@ function AccountPage() {
                             )}
                         </section>
 
+                        {/* Мои отклики */}
                         <section className="account-section">
                             <h2>Мои отклики</h2>
 
@@ -200,8 +265,9 @@ function AccountPage() {
 
                                             <p>
                                                 Статус:{" "}
-                                                {applicationStatuses[application.status] ||
-                                                    application.status}
+                                                {applicationStatuses[
+                                                    application.status
+                                                ] || application.status}
                                             </p>
 
                                             <span className="account-date">
